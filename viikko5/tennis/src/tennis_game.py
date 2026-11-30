@@ -7,10 +7,9 @@ class TennisGame:
 
 
     def won_point(self, player_name):
-        if player_name == "player1":
+        if player_name == self.player1_name:
             self.score1 += 1
-
-        if player_name == "player2":
+        elif player_name == self.player2_name:
             self.score2 += 1
 
 
