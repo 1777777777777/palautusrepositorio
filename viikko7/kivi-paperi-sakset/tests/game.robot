@@ -44,9 +44,9 @@ Two Players Reveal Their Moves Only After Both Choose
     Get Text    id=siirrot    contains    Pelaaja 1: Kivi · Pelaaja 2: Sakset
     Pisteet Ovat    1    0    0
 
-Two Player Match Ends At Five Wins And New Game Re-Enables Moves
+Two Player Match Ends At Three Wins With Two Win Lead And New Game Re-Enables Moves
     Select Options By    id=tila    value    a
-    FOR    ${kierros}    IN RANGE    1    5
+    FOR    ${kierros}    IN RANGE    1    3
         Valitse Siirto    k
         Valitse Siirto    s
         ${voitot}=    Convert To String    ${kierros}
@@ -56,7 +56,7 @@ Two Player Match Ends At Five Wins And New Game Re-Enables Moves
     Valitse Siirto    k
     Click    css=button[data-siirto="s"]
     Get Text    id=viesti    ==    Pelaaja 1 voitti pelin!
-    Pisteet Ovat    5    0    0
+    Pisteet Ovat    3    0    0
     FOR    ${siirto}    IN    k    p    s
         Wait For Elements State    css=button[data-siirto="${siirto}"]    disabled
     END
@@ -67,6 +67,50 @@ Two Player Match Ends At Five Wins And New Game Re-Enables Moves
     END
     Get Text    id=viesti    ==    Pelaaja 1, valitse siirtosi
     Pisteet Ovat    0    0    0
+
+Match Requires Two Win Lead Beyond Three Wins
+    Select Options By    id=tila    value    a
+    FOR    ${kierros}    IN RANGE    1    3
+        Valitse Siirto    k
+        Valitse Siirto    s
+        Valitse Siirto    s
+        Valitse Siirto    k
+    END
+    Pisteet Ovat    2    2    0
+
+    Valitse Siirto    k
+    Valitse Siirto    s
+    Get Text    id=viesti    ==    Pelaaja 1 voitti!
+    Pisteet Ovat    3    2    0
+    FOR    ${siirto}    IN    k    p    s
+        Wait For Elements State    css=button[data-siirto="${siirto}"]    enabled
+    END
+
+    Valitse Siirto    k
+    Click    css=button[data-siirto="s"]
+    Get Text    id=viesti    ==    Pelaaja 1 voitti pelin!
+    Pisteet Ovat    4    2    0
+    FOR    ${siirto}    IN    k    p    s
+        Wait For Elements State    css=button[data-siirto="${siirto}"]    disabled
+    END
+
+Player Two Wins Match With Two Win Lead
+    Select Options By    id=tila    value    a
+    Valitse Siirto    k
+    Valitse Siirto    s
+    FOR    ${kierros}    IN RANGE    1    3
+        Valitse Siirto    s
+        Valitse Siirto    k
+    END
+    Pisteet Ovat    1    2    0
+
+    Valitse Siirto    s
+    Click    css=button[data-siirto="k"]
+    Get Text    id=viesti    ==    Pelaaja 2 voitti pelin!
+    Pisteet Ovat    1    3    0
+    FOR    ${siirto}    IN    k    p    s
+        Wait For Elements State    css=button[data-siirto="${siirto}"]    disabled
+    END
 
 New Game Resets The Score And The AI
     Valitse Siirto    s
