@@ -13,8 +13,8 @@ Katselmoi koko projektin koodi ja raportoi löydökset suomeksi.
 
 ## Työskentelytapa
 
-- Katselmointi kohdistuu **koko projektiin** (`viikko7/kivi-paperi-sakset`), eikä sitä saa rajata `git diff`iin tai viimeisimpiin muutoksiin.
-- Muodosta ensin luettelo kaikista projektin lähdekoodi- ja testitiedostoista (hakemistot `src/` ja `tests/` alihakemistoineen) ja lue sekä käy läpi niistä jokainen.
+- Katselmointi kohdistuu **nykyisen työhakemiston koko projektiin**, eikä sitä saa rajata `git diff`iin tai viimeisimpiin muutoksiin.
+- Muodosta ensin luettelo kaikista projektin lähdekoodi- ja testitiedostoista (nykyisen hakemiston alihakemistot `src/` ja `tests/` kaikkine tiedostoineen, mukaan lukien HTML-, CSS-, JS-, Python- ja Robot-tiedostot) ja lue sekä käy läpi niistä jokainen.
 - Tee katselmointi kokonaan itse äläkä delegoi sitä aliagentille.
 - Älä muuta, luo tai poista mitään tiedostoja katselmoinnin aikana.
 
