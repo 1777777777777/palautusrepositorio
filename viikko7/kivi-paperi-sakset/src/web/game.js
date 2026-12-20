@@ -3,6 +3,8 @@ const tila = kentta("tila");
 const uusi = kentta("uusi");
 const viesti = kentta("viesti");
 const siirrot = kentta("siirrot");
+const historiaAlue = kentta("historia-alue");
+const historia = kentta("historia");
 const napit = document.querySelectorAll("[data-siirto]");
 const nimet = { k: "Kivi", p: "Paperi", s: "Sakset" };
 const pistekentat = ["eka-pisteet", "toka-pisteet", "tasapelit"];
@@ -43,6 +45,8 @@ async function aloita() {
   ensimmainen = null;
   paattynyt = false;
   siirrot.hidden = true;
+  historia.replaceChildren();
+  historiaAlue.hidden = true;
   kentta("eka-nimi").textContent = kaksi ? "Pelaaja 1" : "Sinä";
   kentta("toka-nimi").textContent = kaksi ? "Pelaaja 2" : "Tekoäly";
   naytaPisteet([0, 0, 0]);
@@ -87,12 +91,17 @@ async function pelaa(siirto) {
       : [null, "Voitit pelin!", "Tekoäly voitti pelin!"];
     viesti.textContent = voittajat[tulos.ottelun_voittaja] ?? tulokset[tulos.voittaja];
     const [eka, toka] = tulos.siirrot.map((valinta) => nimet[valinta]);
-    siirrot.textContent = kaksi
+    const siirtoteksti = kaksi
       ? `Pelaaja 1: ${eka} · Pelaaja 2: ${toka}`
       : `Sinä: ${eka} · Tekoäly: ${toka}`;
+    siirrot.textContent = siirtoteksti;
     if (paattynyt) siirrot.textContent += ". Pelaa uudelleen valitsemalla Uusi peli.";
     else if (kaksi) siirrot.textContent += ". Pelaaja 1 aloittaa seuraavan kierroksen.";
     siirrot.hidden = false;
+    const rivi = document.createElement("li");
+    rivi.textContent = `${siirtoteksti} — ${tulokset[tulos.voittaja]}`;
+    historia.append(rivi);
+    historiaAlue.hidden = false;
   } catch {
     viesti.textContent = "Kierros epäonnistui. Aloita uusi peli.";
     ottelu = null;

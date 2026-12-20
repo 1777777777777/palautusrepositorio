@@ -81,6 +81,19 @@ New Game Resets The Score And The AI
     Get Text    id=siirrot    ==    Sinä: Sakset · Tekoäly: Paperi
     Pisteet Ovat    1    0    0
 
+Round History Lists Played Rounds And Clears On New Game
+    Wait For Elements State    id=historia-alue    hidden
+    Valitse Siirto    s
+    Valitse Siirto    s
+    Wait For Elements State    id=historia-alue    visible
+    Get Element Count    css=#historia li    ==    2
+    Get Text    css=#historia li:nth-child(1)    ==    Sinä: Sakset · Tekoäly: Paperi — Voitit kierroksen!
+    Get Text    css=#historia li:nth-child(2)    ==    Sinä: Sakset · Tekoäly: Sakset — Tasapeli!
+
+    Click    id=uusi
+    Wait For Elements State    id=historia-alue    hidden
+    Get Element Count    css=#historia li    ==    0
+
 *** Keywords ***
 Start Game And Browser
     ${osoite}=    Start Test Server
