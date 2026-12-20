@@ -23,6 +23,8 @@ class Ottelu:
         self.tuomari = Tuomari()
 
     def kierros(self, eka, toka):
+        if self.tuomari.ottelun_voittaja is not None:
+            raise ValueError("Ottelu on päättynyt. Aloita uusi peli.")
         if not self.peli.onko_ok_siirto(eka):
             raise ValueError("Virheellinen ensimmäinen siirto.")
         if self.kaksi_pelaajaa:
@@ -35,6 +37,7 @@ class Ottelu:
         return {
             "siirrot": [eka, toka],
             "voittaja": voittaja,
+            "ottelun_voittaja": self.tuomari.ottelun_voittaja,
             "pisteet": [self.tuomari.ekan_pisteet, self.tuomari.tokan_pisteet, self.tuomari.tasapelit],
         }
 

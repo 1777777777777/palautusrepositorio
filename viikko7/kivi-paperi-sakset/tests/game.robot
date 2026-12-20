@@ -44,6 +44,30 @@ Two Players Reveal Their Moves Only After Both Choose
     Get Text    id=siirrot    contains    Pelaaja 1: Kivi · Pelaaja 2: Sakset
     Pisteet Ovat    1    0    0
 
+Two Player Match Ends At Five Wins And New Game Re-Enables Moves
+    Select Options By    id=tila    value    a
+    FOR    ${kierros}    IN RANGE    1    5
+        Valitse Siirto    k
+        Valitse Siirto    s
+        ${voitot}=    Convert To String    ${kierros}
+        Pisteet Ovat    ${voitot}    0    0
+    END
+
+    Valitse Siirto    k
+    Click    css=button[data-siirto="s"]
+    Get Text    id=viesti    ==    Pelaaja 1 voitti pelin!
+    Pisteet Ovat    5    0    0
+    FOR    ${siirto}    IN    k    p    s
+        Wait For Elements State    css=button[data-siirto="${siirto}"]    disabled
+    END
+
+    Click    id=uusi
+    FOR    ${siirto}    IN    k    p    s
+        Wait For Elements State    css=button[data-siirto="${siirto}"]    enabled
+    END
+    Get Text    id=viesti    ==    Pelaaja 1, valitse siirtosi
+    Pisteet Ovat    0    0    0
+
 New Game Resets The Score And The AI
     Valitse Siirto    s
     Pisteet Ovat    1    0    0

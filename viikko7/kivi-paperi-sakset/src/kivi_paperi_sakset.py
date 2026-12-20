@@ -13,6 +13,10 @@ class KiviPaperiSakset(ABC):
             tuomari.kirjaa_siirto(ekan_siirto, tokan_siirto)
             print(tuomari)
 
+            if tuomari.ottelun_voittaja is not None:
+                print(f"Pelaaja {tuomari.ottelun_voittaja} voitti pelin!")
+                break
+
             ekan_siirto = self._ensimmaisen_siirto()
             tokan_siirto = self._toisen_siirto(ekan_siirto)
 

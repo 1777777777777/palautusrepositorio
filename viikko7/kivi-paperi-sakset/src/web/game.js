@@ -11,6 +11,7 @@ let ottelu = null;
 let pelimuoto;
 let ensimmainen = null;
 let odottaa = false;
+let paattynyt = false;
 
 async function pyyda(polku, data) {
   const vastaus = await fetch(polku, {
@@ -27,7 +28,7 @@ function odotus(arvo) {
   odottaa = arvo;
   tila.disabled = arvo;
   uusi.disabled = arvo;
-  napit.forEach((nappi) => { nappi.disabled = arvo || !ottelu; });
+  napit.forEach((nappi) => { nappi.disabled = arvo || !ottelu || paattynyt; });
 }
 
 function naytaPisteet(pisteet) {
@@ -40,6 +41,7 @@ async function aloita() {
   const kaksi = pelimuoto === "a";
   ottelu = null;
   ensimmainen = null;
+  paattynyt = false;
   siirrot.hidden = true;
   kentta("eka-nimi").textContent = kaksi ? "Pelaaja 1" : "Sinä";
   kentta("toka-nimi").textContent = kaksi ? "Pelaaja 2" : "Tekoäly";
@@ -58,7 +60,7 @@ async function aloita() {
 }
 
 async function pelaa(siirto) {
-  if (!ottelu || odottaa) return;
+  if (!ottelu || odottaa || paattynyt) return;
   const kaksi = pelimuoto === "a";
   if (kaksi && ensimmainen === null) {
     ensimmainen = siirto;
@@ -76,14 +78,20 @@ async function pelaa(siirto) {
       toka: kaksi ? siirto : null,
     });
     naytaPisteet(tulos.pisteet);
+    paattynyt = tulos.ottelun_voittaja !== null;
     const tulokset = kaksi
       ? ["Tasapeli!", "Pelaaja 1 voitti!", "Pelaaja 2 voitti!"]
       : ["Tasapeli!", "Voitit kierroksen!", "Tekoäly voitti kierroksen!"];
-    viesti.textContent = tulokset[tulos.voittaja];
+    const voittajat = kaksi
+      ? [null, "Pelaaja 1 voitti pelin!", "Pelaaja 2 voitti pelin!"]
+      : [null, "Voitit pelin!", "Tekoäly voitti pelin!"];
+    viesti.textContent = voittajat[tulos.ottelun_voittaja] ?? tulokset[tulos.voittaja];
     const [eka, toka] = tulos.siirrot.map((valinta) => nimet[valinta]);
     siirrot.textContent = kaksi
-      ? `Pelaaja 1: ${eka} · Pelaaja 2: ${toka}. Pelaaja 1 aloittaa seuraavan kierroksen.`
+      ? `Pelaaja 1: ${eka} · Pelaaja 2: ${toka}`
       : `Sinä: ${eka} · Tekoäly: ${toka}`;
+    if (paattynyt) siirrot.textContent += ". Pelaa uudelleen valitsemalla Uusi peli.";
+    else if (kaksi) siirrot.textContent += ". Pelaaja 1 aloittaa seuraavan kierroksen.";
     siirrot.hidden = false;
   } catch {
     viesti.textContent = "Kierros epäonnistui. Aloita uusi peli.";
