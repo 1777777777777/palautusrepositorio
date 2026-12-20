@@ -17,7 +17,7 @@ def main():
             break
 
         print(
-            "Peli päättyy viiteen voittoon tai virheelliseen siirtoon (muu kuin k, p tai s)."
+            "Peli päättyy, kun jompikumpi saavuttaa vähintään kolme voittoa kahden voiton johdolla, tai virheelliseen siirtoon (muu kuin k, p tai s)."
         )
         peli.pelaa()
 

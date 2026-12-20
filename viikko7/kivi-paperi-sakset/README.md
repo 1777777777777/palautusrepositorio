@@ -7,8 +7,8 @@ uv run --locked python src/web.py
 ```
 
 Avaa <http://127.0.0.1:8000>. Voit pelata samalla laitteella kaveria vastaan
-tai valita tavallisen tai parannetun tekoälyn. Ottelu päättyy, kun jompikumpi
-voittaa viisi kierrosta. Tasapelit eivät kerrytä voittoja. Pelimuodon vaihto, **Uusi peli**
+tai valita tavallisen tai parannetun tekoälyn. Ottelu päättyy vasta, kun jompikumpi
+saavuttaa vähintään kolme voittoa ja kahden voiton johdon. Tasapelit eivät kerrytä voittoja. Pelimuodon vaihto, **Uusi peli**
 ja sivun lataaminen uudelleen nollaavat pistetilanteen.
 
 Komentoriviversio toimii edelleen komennolla `uv run --locked python src/index.py`.
