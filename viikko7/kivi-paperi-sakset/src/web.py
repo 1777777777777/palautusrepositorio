@@ -25,10 +25,10 @@ class Ottelu:
     def kierros(self, eka, toka):
         if self.tuomari.ottelun_voittaja is not None:
             raise ValueError("Ottelu on päättynyt. Aloita uusi peli.")
-        if not self.peli.onko_ok_siirto(eka):
+        if not isinstance(eka, str) or not self.peli.onko_ok_siirto(eka):
             raise ValueError("Virheellinen ensimmäinen siirto.")
         if self.kaksi_pelaajaa:
-            if not self.peli.onko_ok_siirto(toka):
+            if not isinstance(toka, str) or not self.peli.onko_ok_siirto(toka):
                 raise ValueError("Virheellinen toinen siirto.")
         else:
             toka = self.peli.vastasiirto(eka)
@@ -55,6 +55,7 @@ class Pelipyynto(BaseHTTPRequestHandler):
         self.send_header("Content-Type", f"{tyyppi}; charset=utf-8")
         self.send_header("Content-Length", str(len(sisalto)))
         self.send_header("Cache-Control", "no-store")
+        self.send_header("Content-Security-Policy", "default-src 'self'")
         self.end_headers()
         self.wfile.write(sisalto)
 
