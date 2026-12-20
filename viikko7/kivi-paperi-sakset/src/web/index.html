@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kivi, paperi, sakset</title>
+  <link rel="stylesheet" href="/game.css">
+  <script src="/game.js" defer></script>
+</head>
+<body>
+  <main class="peli">
+    <header>
+      <p class="ylatunniste">KLASSIKKOPELI</p>
+      <h1>Kivi, paperi, sakset.</h1>
+      <p class="johdanto">Haasta kaveri tai kokeile onneasi tekoälyä vastaan.</p>
+    </header>
+
+    <section class="kortti" aria-label="Peli">
+      <form id="asetukset">
+        <div>
+          <label for="tila">Pelimuoto</label>
+          <select id="tila">
+            <option value="b">Tekoäly</option>
+            <option value="c">Parannettu tekoäly</option>
+            <option value="a">Kaksi pelaajaa</option>
+          </select>
+        </div>
+        <button id="uusi" class="uusi" type="submit">Uusi peli</button>
+      </form>
+
+      <dl class="tulostaulu" aria-label="Pelitilanne">
+        <div><dt id="eka-nimi">Sinä</dt><dd id="eka-pisteet">0</dd></div>
+        <div><dt id="toka-nimi">Tekoäly</dt><dd id="toka-pisteet">0</dd></div>
+        <div><dt>Tasapelit</dt><dd id="tasapelit">0</dd></div>
+      </dl>
+
+      <div id="kierros" class="kierros" role="status">
+        <p id="viesti">Valitse siirtosi</p>
+        <p id="siirrot" hidden></p>
+      </div>
+      <div class="valinnat" role="group" aria-label="Siirrot">
+        <button type="button" data-siirto="k" disabled><span aria-hidden="true">✊</span>Kivi</button>
+        <button type="button" data-siirto="p" disabled><span aria-hidden="true">✋</span>Paperi</button>
+        <button type="button" data-siirto="s" disabled><span aria-hidden="true">✌️</span>Sakset</button>
+      </div>
+    </section>
+    <p class="saanto">Kivi voittaa sakset · Sakset voittavat paperin · Paperi voittaa kiven</p>
+    <noscript>Peli tarvitsee JavaScriptin toimiakseen.</noscript>
+  </main>
+</body>
+</html>
