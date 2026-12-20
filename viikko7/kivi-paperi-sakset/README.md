@@ -11,3 +11,16 @@ tai valita tavallisen tai parannetun tekoälyn. Pelimuodon vaihto, **Uusi peli**
 ja sivun lataaminen uudelleen nollaavat pistetilanteen.
 
 Komentoriviversio toimii edelleen komennolla `uv run --locked python src/index.py`.
+
+## Selaintestit
+
+Asenna Chromium kerran ja aja Robot Framework -testit:
+
+```sh
+uv run --locked rfbrowser install chromium
+uv run --locked robot --pythonpath src --outputdir browser tests
+```
+
+Testit käynnistävät oman paikallisen palvelimen vapaaseen porttiin. Yksittäisen
+testin voi valita lisäämällä `--test "New Game Resets The Score And The AI"`
+ennen `tests`-hakemistoa.
